@@ -1,0 +1,56 @@
+import java.util.Scanner;
+public class TreasureHunt {
+   public static void main(String []args){
+           Scanner sc=new Scanner(System.in);
+           int health=100;
+           int coins=0;
+           boolean gameover=false;
+           System.out.println("===== TREASURE HUNT ADVENTURE ====");
+           System.out.println("health:"+health+" "+"coins:"+coins);
+           while(!gameover){
+               System.out.println("choosen an option");
+               System.out.println("1.figth a monster(-20 health, +10 coins)");
+               System.out.println("2.search for treasure(-10 health, +20 coins)");
+               System.out.println("3.reset(+15 health,-5 coins)");
+               System.out.println("4.check status");
+               System.out.println("5.quit");
+               System.out.println("Enter your choice");
+               int choice=sc.nextInt();
+               if(choice==1){
+                   health-=20;
+                   coins+=10;
+                   System.out.println("Fight a monster! health:"+health+" "+"coins:"+coins);
+               }
+               else if(choice==2){
+                   health-=10;
+                   coins+=20;
+                   System.out.println("you found treasure! health:"+health+" "+"coins:"+coins);
+               }
+               else if(choice==3){
+                   health+=15;
+                   coins-=5;
+                   System.out.println("you rested well! health:"+health+" "+"coins:"+coins);
+               }
+               else if(choice==4){
+                   System.out.println("current status! health:"+health+" "+"coins:"+coins);
+               }
+               else if(choice==5){
+                   System.out.println("QUIT");
+                   gameover = true;
+               }
+               else{
+                   System.out.println("invalid choice");
+               }
+
+           }
+           if(coins>=100) {
+               System.out.println("you win the game");
+               gameover = true;
+           }
+             else if(health<=0) {
+                System.out.println("you loss the game!Game Over");
+                gameover = true;
+            }
+           System.out.println("you ended the adventure game");
+   }
+}
